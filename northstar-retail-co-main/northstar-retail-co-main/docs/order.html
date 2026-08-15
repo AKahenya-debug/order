@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northstar - Order Tracking</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #1f4e79;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #1f4e79;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #163a5c;
+        }
+
+        #result {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f0f4f8;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #1f4e79;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Northstar Retail Co.</h1>
+        <p>Order Tracking</p>
+    </header>
+
+    <div class="container">
+
+        <h2>Where is my order?</h2>
+
+        <p>Enter your order number below to check your order status.</p>
+
+        <label for="orderId">Order ID</label>
+
+        <input
+            type="text"
+            id="orderId"
+            placeholder="e.g. NS1001"
+        >
+
+        <button onclick="trackOrder()">
+            Track Order
+        </button>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+        function trackOrder() {
+
+            const orderId = document.getElementById("orderId").value.trim();
+            const result = document.getElementById("result");
+
+            // Sample orders for the MVP
+            const orders = {
+                "NS1001": {
+                    status: "Shipped",
+                    message: "Your order has been shipped and is on its way."
+                },
+
+                "NS1002": {
+                    status: "Processing",
+                    message: "Your order is being prepared for shipment."
+                },
+
+                "NS1003": {
+                    status: "Delivered",
+                    message: "Your order has been delivered."
+                }
+            };
+
+            if (orders[orderId]) {
+
+                result.style.display = "block";
+
+                result.innerHTML = `
+                    <h3>Order ${orderId}</h3>
+                    <p>Status: <span class="status">
+                        ${orders[orderId].status}
+                    </span></p>
+                    <p>${orders[orderId].message}</p>
+                `;
+
+            } else {
+
+                result.style.display = "block";
+
+                result.innerHTML = `
+                    <p><strong>Order not found.</strong></p>
+                    <p>Please check your Order ID and try again.</p>
+                `;
+            }
+        }
+    </script>
+
+</body>
+</html>
